@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+  <script src="js/jquery-3.3.1.min.js"></script>
+</head>
+<body>
+<h2>用户列表</h2>
+<ul id="users">
+  <li>用户1</li>
+</ul>
+</body>
+<script>
+  //ready事件
+  $(function(){
+    //逻辑代码写这里
+    //使用ajax获取数据
+    $.get("/user/findByName?name=张三丰",function (data){
+      //data就是返回的json数据
+      console.log(data); //查看数据的正确性
+      var str = "";
+      $("#users").html("");
+      for (let i = 0; i < data.length; i++) {
+        str+= "<li>"+data[i].userName+"</li>"
+      }
+      //$("#users").append(str);
+      $("#users").html(str);
+    })
+  })
+</script>
+</html>

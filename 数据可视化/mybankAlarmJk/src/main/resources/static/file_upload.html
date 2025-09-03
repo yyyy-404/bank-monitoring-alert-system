@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+  <script src="js/jquery-3.3.1.min.js"></script>
+</head>
+<body>
+<h3>文件上传</h3>
+<form>
+  单选：
+  <input type="file" id="uploadFile" name="uploadFile"><br>
+  <button type="button"  id="btn1">上传文件</button><br>
+</form>
+
+</body>
+</html>
+<script>
+  $(function(){
+    $('#btn1').click(function(){
+      var files = $('#uploadFile').prop('files');
+      var data = new FormData();
+      //注意uploadFile和controller中的参数名要一致
+      data.append('uploadFile', files[0]);
+      data.append('username',"zhangsan");
+      $.ajax({
+        url: '/fileupload',
+        type: 'POST',
+        data: data,
+        cache: false,
+        processData: false,
+        contentType: false,
+        success: function(msg){
+          console.log( "Data Saved: " + msg );
+        }
+      });
+    });
+  })
+
+</script>
